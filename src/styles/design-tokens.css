@@ -1,0 +1,29 @@
+:root {
+  /* Brand Colors */
+  --brand-primary: #138780;
+  --brand-navy: #173B3A;
+  --brand-accent: #F2B544;
+
+  /* Neutral Colors */
+  --background: #FFFFFF;
+  --surface: #F2F8F7;
+  --text-primary: #263445;
+  --text-secondary: #647574;
+  --border: #E2E8E7;
+
+  /* Status Colors */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --info: #3B82F6;
+
+  /* Typography */
+  --font-size-base: 16px;
+
+  /* Layout */
+  --container-width: 1280px;
+
+  /* Border Radius */
+  --radius-card: 16px;
+  --radius-button: 8px;
+}
