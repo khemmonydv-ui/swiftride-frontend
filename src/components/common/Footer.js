@@ -1,53 +1,70 @@
 import Link from "next/link";
+import Logo from "./Logo";
+
+const columns = [
+  {
+    title: "Travel",
+    links: [
+      { label: "Find trips", href: "/trips" },
+      { label: "My bookings", href: "/my-bookings" },
+      { label: "Travel guide", href: "/travel-guide" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "For teams",
+    links: [
+      { label: "Staff portal", href: "/staff" },
+      { label: "Admin portal", href: "/admin" },
+      { label: "Partner with us", href: "/partner" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-navy py-10 text-white">
-      <div className="container-page">
-
-        <div className="grid gap-8 md:grid-cols-3">
-
-          {/* Company Information */}
-          <div>
-            <h2 className="mb-3 text-2xl font-bold">
-              SwiftRide
-            </h2>
-
-            <p className="text-sm text-gray-300">
-              Your comfortable and reliable shuttle bus booking service.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="mb-3 font-semibold">
-              Quick Links
-            </h3>
-
-            <div className="flex flex-col gap-2 text-sm text-gray-300">
-              <Link href="/">Home</Link>
-              <Link href="/trips">Find Trips</Link>
-              <Link href="/my-bookings">My Bookings</Link>
-            </div>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="mb-3 font-semibold">
-              Contact Us
-            </h3>
-
-            <p className="text-sm text-gray-300">
-              Email: support@swiftride.com
-            </p>
-          </div>
-
+    <footer className="bg-brand-navy text-white">
+      <div className="container-page grid gap-10 pb-12 pt-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Logo dark />
+          <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-white/70">
+            Better journeys begin here. Comfortable, reliable shuttle travel
+            across the country.
+          </p>
         </div>
 
-        <div className="mt-8 border-t border-gray-600 pt-5 text-center text-sm text-gray-300">
-          © 2026 SwiftRide. All rights reserved.
-        </div>
+        {columns.map((col) => (
+          <div key={col.title}>
+            <h4 className="mb-4 font-heading text-base font-bold !text-white">
+              {col.title}
+            </h4>
+            <ul className="space-y-3">
+              {col.links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/60 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
+      <div className="border-t border-white/10">
+        <div className="container-page py-6 text-xs text-white/50">
+          © {new Date().getFullYear()} SwiftRide. All rights reserved.
+        </div>
       </div>
     </footer>
   );
