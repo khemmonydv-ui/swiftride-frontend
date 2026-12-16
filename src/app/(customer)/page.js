@@ -1,9 +1,25 @@
+import HeroSection from "@/components/home/HeroSection";
+import FeatureStrip from "@/components/home/FeatureStrip";
+import PopularRoutes from "@/components/home/PopularRoutes";
+import RouteCategories from "@/components/home/RouteCategories";
+import HowItWorks from "@/components/home/HowItWorks";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
+import OfferBanner from "@/components/home/OfferBanner";
+import Testimonials from "@/components/home/Testimonials";
+import StatsStrip from "@/components/home/StatsStrip";
+
 export default function HomePage() {
   return (
-    <section className="bg-white py-10">
-      <h1 className="text-2xl font-bold text-brand-navy text-center">
-        SwiftRide Booking Online System - Team 4
-      </h1>
-    </section>
+    <main>
+      <HeroSection />
+      <FeatureStrip />
+      <PopularRoutes />
+      <RouteCategories />
+      <HowItWorks />
+      <WhyChooseUs />
+      <OfferBanner />
+      <Testimonials />
+      <StatsStrip />
+    </main>
   );
 }

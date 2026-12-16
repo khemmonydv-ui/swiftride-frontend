@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd0f5"/>
+      <stop offset="1" stop-color="#fff1c9"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="700" fill="url(#sky)"/>
+  <circle cx="240" cy="260" r="120" fill="#fff6c9" opacity=".35"/>
+  <circle cx="240" cy="260" r="66" fill="#fffbe0"/>
+  <g fill="#fff" opacity=".9">
+    <ellipse cx="620" cy="220" rx="130" ry="28"/><ellipse cx="700" cy="202" rx="80" ry="26"/>
+    <ellipse cx="520" cy="420" rx="110" ry="20"/>
+  </g>
+
+  <path d="M0 640 Q150 600 300 630 Q480 590 640 625 Q780 600 900 630 L900 670 L0 670 Z" fill="#4d8f54"/>
+
+  <rect y="650" width="900" height="550" fill="#a6d65a"/>
+  <g fill="#7fb83a" opacity=".65">
+    <path d="M450 650 L-600 1200 L-450 1200 Z"/>
+    <path d="M450 650 L-300 1200 L-150 1200 Z"/>
+    <path d="M450 650 L0 1200 L150 1200 Z"/>
+    <path d="M450 650 L300 1200 L450 1200 Z"/>
+    <path d="M450 650 L600 1200 L750 1200 Z"/>
+    <path d="M450 650 L900 1200 L1050 1200 Z"/>
+    <path d="M450 650 L1200 1200 L1350 1200 Z"/>
+  </g>
+  <rect y="640" width="900" height="120" fill="url(#haze)"/>
+
+  <g stroke-linecap="round" fill="none">
+    <path d="M150 700 V540" stroke="#3b3a24" stroke-width="9"/>
+    <path d="M250 705 V570" stroke="#3b3a24" stroke-width="8"/>
+    <g fill="#2f5a2f" stroke="none">
+      <ellipse cx="150" cy="525" rx="52" ry="20"/><ellipse cx="150" cy="510" rx="30" ry="22"/>
+      <ellipse cx="250" cy="555" rx="44" ry="17"/><ellipse cx="250" cy="542" rx="26" ry="19"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="690" y="690" width="110" height="60" fill="#a8743d"/>
+    <path d="M670 692 L745 628 L820 692 Z" fill="#d1a14e"/>
+    <rect x="725" y="705" width="30" height="45" fill="#5a3b1f"/>
+    <g stroke="#5a3b1f" stroke-width="6"><path d="M700 750 V780"/><path d="M790 750 V780"/></g>
+  </g>
+
+  <g stroke-linecap="round" fill="none" stroke="#6a8f2a">
+    <path d="M40 1200 Q30 1080 60 980" stroke-width="12"/>
+    <path d="M90 1200 Q100 1090 140 1010" stroke-width="10"/>
+    <path d="M860 1200 Q870 1100 840 1010" stroke-width="12"/>
+    <path d="M810 1200 Q800 1110 760 1040" stroke-width="10"/>
+  </g>
+</svg>

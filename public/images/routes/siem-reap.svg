@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a5f86"/>
+      <stop offset=".42" stop-color="#f29b6a"/>
+      <stop offset=".62" stop-color="#ffd59a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7b57e"/>
+      <stop offset="1" stop-color="#1f6f6b"/>
+    </linearGradient>
+    <path id="tower" d="M450 360 L460 420 L476 424 L468 470 L490 474 L480 530 L510 534 L500 600 L535 604 L528 700 L372 700 L365 604 L400 600 L390 534 L420 530 L410 474 L432 470 L424 424 L440 420 Z"/>
+    <g id="temple" fill="#1d3a2f">
+      <rect x="190" y="684" width="520" height="22"/>
+      <rect x="250" y="660" width="400" height="26"/>
+      <use href="#tower"/>
+      <use href="#tower" transform="translate(-150 0) translate(450 700) scale(.62) translate(-450 -700)"/>
+      <use href="#tower" transform="translate(150 0) translate(450 700) scale(.62) translate(-450 -700)"/>
+      <use href="#tower" transform="translate(-255 0) translate(450 700) scale(.42) translate(-450 -700)"/>
+      <use href="#tower" transform="translate(255 0) translate(450 700) scale(.42) translate(-450 -700)"/>
+    </g>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="450" cy="640" r="190" fill="#fff0c2" opacity=".25"/>
+  <circle cx="450" cy="640" r="115" fill="#fff6d6"/>
+
+  <g fill="#ffe4c4" opacity=".7">
+    <ellipse cx="170" cy="420" rx="140" ry="22"/>
+    <ellipse cx="260" cy="450" rx="110" ry="16"/>
+    <ellipse cx="730" cy="380" rx="150" ry="22"/>
+    <ellipse cx="650" cy="410" rx="100" ry="14"/>
+  </g>
+
+  <use href="#temple"/>
+
+  <rect y="706" width="900" height="494" fill="url(#water)"/>
+  <g transform="translate(0 1412) scale(1 -1)" opacity=".28">
+    <use href="#temple"/>
+  </g>
+  <g stroke="#fff3d8" stroke-width="3" opacity=".35" stroke-linecap="round">
+    <path d="M120 760 H340"/><path d="M520 790 H780"/>
+    <path d="M200 840 H430"/><path d="M560 880 H820"/>
+    <path d="M80 960 H300"/><path d="M450 1000 H700"/>
+  </g>
+
+  <path d="M0 1040 Q220 990 450 1030 Q700 1070 900 1010 L900 1200 L0 1200 Z" fill="#14301f"/>
+
+  <g stroke="#14301f" fill="none" stroke-linecap="round">
+    <path d="M815 1200 Q800 1000 790 820" stroke-width="14"/>
+    <g stroke-width="8">
+      <path d="M790 820 Q740 780 690 800"/><path d="M790 820 Q760 760 720 740"/>
+      <path d="M790 820 Q800 750 790 710"/><path d="M790 820 Q840 770 890 780"/>
+      <path d="M790 820 Q850 820 880 860"/><path d="M790 820 Q730 830 700 870"/>
+    </g>
+    <path d="M95 1200 Q110 1050 120 930" stroke-width="10"/>
+    <g stroke-width="6">
+      <path d="M120 930 Q80 900 40 915"/><path d="M120 930 Q100 880 70 865"/>
+      <path d="M120 930 Q130 880 125 845"/><path d="M120 930 Q165 890 205 895"/>
+      <path d="M120 930 Q170 935 195 970"/>
+    </g>
+  </g>
+</svg>
