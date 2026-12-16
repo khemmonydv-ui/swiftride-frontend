@@ -6,7 +6,7 @@ export default function CustomerLayout({ children }) {
     <div className="flex min-h-screen flex-col">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-[88px]">
         {children}
       </main>
 
