@@ -8,7 +8,7 @@ import {
   Ticket,
   Route,
   ArrowLeft,
-  Play,
+  UserRound,
 } from "lucide-react";
 
 const links = [
@@ -16,6 +16,7 @@ const links = [
   { name: "Bookings", href: "/staff/bookings", icon: FileText },
   { name: "Ticket verification", href: "/staff/tickets", icon: Ticket },
   { name: "Routes", href: "/staff/routes", icon: Route },
+  { name: "Profile", href: "/staff/profile", icon: UserRound },
 ];
 
 export default function Sidebar() {
