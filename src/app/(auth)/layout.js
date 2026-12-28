@@ -24,13 +24,13 @@ export default function AuthLayout({ children }) {
         <div className="absolute inset-0 bg-linear-to-b from-brand-navy/85 via-brand-navy/45 to-brand-navy/90" />
 
         {/* Logo */}
-        <div className="relative z-10">
+        <div className="relative z-10 mt-10">
           <Logo dark />
         </div>
 
         {/* Hero content */}
-        <div className="relative z-10">
-          <span className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-brand-accent backdrop-blur">
+        <div className="relative z-10 mb-20">
+          <span className="mb-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-brand-accent backdrop-blur">
             <TicketCheck size={28} />
           </span>
 
@@ -43,35 +43,6 @@ export default function AuthLayout({ children }) {
           </p>
         </div>
 
-        {/* Trust information */}
-        <div className="relative z-10 flex items-center gap-4">
-          <div className="flex -space-x-3">
-            {riders.map((r) => (
-              <span
-                key={r}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary text-xs font-bold ring-2 ring-white/80"
-              >
-                {r}
-              </span>
-            ))}
-          </div>
-
-          <div>
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  size={14}
-                  className="fill-brand-accent text-brand-accent"
-                />
-              ))}
-            </div>
-
-            <p className="text-xs text-white/80">
-              Trusted by 25,000+ riders
-            </p>
-          </div>
-        </div>
       </aside>
 
       {/* RIGHT: Authentication form */}

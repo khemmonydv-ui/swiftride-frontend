@@ -1,7 +1,5 @@
-import LoginForm from "@/components/auth/LoginForm";
+import LoginForm from '@/components/auth/LoginForm';
 
-export const metadata = { title: "Sign in | SwiftRide" };
-
-export default function LoginPage() {
-  return <LoginForm />;
+export default function Page() {
+  return <LoginForm role="CUSTOMER" title="Welcome back" subtitle="Sign in to manage your journeys." />;
 }
