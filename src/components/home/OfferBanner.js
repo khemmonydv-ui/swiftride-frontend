@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { images } from "@/lib/homeData";
+import PhotoOrFallback from "./PhotoOrFallback";
 
 export default function OfferBanner() {
   return (
@@ -8,12 +9,10 @@ export default function OfferBanner() {
       <div className="container-page">
         <div className="grid overflow-hidden rounded-3xl bg-brand-navy lg:grid-cols-[1.1fr_1fr]">
           <div className="relative min-h-[260px] lg:min-h-[340px]">
-            <Image
-              src="/images/cambodia-swiftride-bus.png"
-              alt="SwiftRide shuttle bus"
-              fill
+            <PhotoOrFallback
+              src={images.kohRong}
+              alt="Koh Rong island, Cambodia"
               sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-[60%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-brand-navy/90 lg:to-brand-navy" />
           </div>
@@ -24,13 +23,13 @@ export default function OfferBanner() {
             </p>
             {/* !text-white because globals.css sets a color on headings */}
             <h2 className="mt-3 text-3xl font-extrabold leading-tight !text-white sm:text-4xl">
-              Your Next Adventure
+              Your Next Island Escape
               <br />
               Starts Here
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-7 text-white/80">
-              Book early and enjoy great fares. Flexible bookings, comfortable
-              seats, memories that last.
+              Book early and enjoy great fares to Sihanoukville and the
+              islands. Flexible bookings, comfortable seats, memories that last.
             </p>
             <Link
               href="/trips"

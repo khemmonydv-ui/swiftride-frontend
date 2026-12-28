@@ -3,18 +3,22 @@ import {
   BadgePercent,
   ShieldCheck,
   Headphones,
-  Zap,
-  Armchair,
-  Moon,
-  Plane,
   Users,
-  Heart,
   Search,
   MousePointerClick,
   Ticket,
   Clock,
   Star,
 } from "lucide-react";
+
+// Folder inside /public where your photos are.
+const IMG = "/images";
+
+export const images = {
+  kohRong: `${IMG}/koh-rong.jpg`,
+  sea: `${IMG}/sea.jpg`,
+  sea2: `${IMG}/sea2.jpg`,
+};
 
 export const features = [
   { icon: Route, title: "Popular Routes", text: "Trips across Cambodia you'll love." },
@@ -23,20 +27,18 @@ export const features = [
   { icon: Headphones, title: "24/7 Support", text: "We're here for you anytime." },
 ];
 
+// duration and price are sample values. Edit them to your real data.
+// position controls which part of the photo stays visible.
 export const routes = [
-  { from: "Phnom Penh", to: "Siem Reap", note: "Angkor Wat gateway", price: 12, rating: 4.9, image: "/images/routes/siem-reap.svg" },
-  { from: "Phnom Penh", to: "Sihanoukville", note: "Beaches & islands", price: 9, rating: 4.8, image: "/images/routes/sihanoukville.svg" },
-  { from: "Phnom Penh", to: "Kampot", note: "River town & pepper farms", price: 8, rating: 4.7, image: "/images/routes/kampot.svg" },
-  { from: "Phnom Penh", to: "Battambang", note: "Culture & countryside", price: 10, rating: 4.6, image: "/images/routes/battambang.svg" },
+  { from: "Phnom Penh", to: "Siem Reap", note: "Angkor Wat gateway", duration: "6h", price: 12, image: `${IMG}/angkor-wat.jpg`, position: "object-center" },
+  { from: "Phnom Penh", to: "Sihanoukville", note: "Beaches & islands", duration: "4h", price: 9, image: `${IMG}/sihanoukville.jpg`, position: "object-center" },
+  { from: "Phnom Penh", to: "Kampot", note: "River town & pepper farms", duration: "3h", price: 8, image: `${IMG}/kampot.jpg`, position: "object-center" },
+  { from: "Phnom Penh", to: "Battambang", note: "Culture & countryside", duration: "5h", price: 10, image: `${IMG}/battambong.jpg`, position: "object-[50%_20%]" },
 ];
 
-export const categories = [
-  { icon: Zap, label: "Express" },
-  { icon: Armchair, label: "Comfort" },
-  { icon: Moon, label: "Night Bus" },
-  { icon: Plane, label: "Airport" },
-  { icon: Users, label: "Group" },
-  { icon: Heart, label: "Family" },
+export const guides = [
+  { title: "Island Hopping from Sihanoukville", read: "5 min read", image: images.sea },
+  { title: "Beach Day Packing Essentials", read: "3 min read", image: images.sea2 },
 ];
 
 export const steps = [

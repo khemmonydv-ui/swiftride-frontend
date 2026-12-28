@@ -15,7 +15,6 @@ export default function PhotoOrFallback({
         alt={alt}
         fill
         sizes={sizes}
-        unoptimized={src.endsWith(".svg")}
         className={`object-cover ${className}`}
       />
     );

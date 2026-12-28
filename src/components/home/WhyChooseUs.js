@@ -11,7 +11,7 @@ export default function WhyChooseUs() {
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
               <Image
-                src="/images/cambodia-swiftride-bus.png"
+                src="/images/about.png"
                 alt="SwiftRide shuttle bus"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

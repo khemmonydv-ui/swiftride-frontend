@@ -1,7 +1,7 @@
 import HeroSection from "@/components/home/HeroSection";
 import FeatureStrip from "@/components/home/FeatureStrip";
 import PopularRoutes from "@/components/home/PopularRoutes";
-import RouteCategories from "@/components/home/RouteCategories";
+import TravelGuides from "@/components/home/TravelGuides";
 import HowItWorks from "@/components/home/HowItWorks";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import OfferBanner from "@/components/home/OfferBanner";
@@ -14,7 +14,7 @@ export default function HomePage() {
       <HeroSection />
       <FeatureStrip />
       <PopularRoutes />
-      <RouteCategories />
+      <TravelGuides />
       <HowItWorks />
       <WhyChooseUs />
       <OfferBanner />

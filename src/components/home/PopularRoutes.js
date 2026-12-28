@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { routes } from "@/lib/homeData";
 import PhotoOrFallback from "./PhotoOrFallback";
 
@@ -26,27 +26,34 @@ export default function PopularRoutes() {
             <Link
               key={r.to}
               href={`/trips?origin=${encodeURIComponent(r.from)}&destination=${encodeURIComponent(r.to)}`}
-              className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-surface shadow-sm"
+              className="group block overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
-              <PhotoOrFallback
-                src={r.image}
-                alt={`${r.from} to ${r.to}`}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              {/* Image area */}
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <PhotoOrFallback
+                  src={r.image}
+                  alt={`${r.from} to ${r.to}`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="transition duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-gray-800 backdrop-blur">
+                  From {r.from}
+                </span>
+              </div>
 
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-black/50 px-2 py-1 text-xs font-bold text-white backdrop-blur">
-                <Star size={12} className="fill-yellow-400 text-yellow-400" />
-                {r.rating}
-              </span>
+              {/* Details area */}
+              <div className="p-4">
+                <p className="text-base font-bold text-gray-900">{r.to}</p>
+                <p className="mt-0.5 text-xs text-gray-500">{r.note}</p>
 
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white">
-                <div>
-                  <p className="text-base font-bold">{r.to}</p>
-                  <p className="text-xs text-white/80">{r.note}</p>
+                <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-3">
+                  <p className="text-sm text-gray-500">
+                    from <span className="text-lg font-extrabold text-brand-primary">${r.price}</span>
+                  </p>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary text-white transition group-hover:translate-x-1">
+                    <ArrowRight size={16} />
+                  </span>
                 </div>
-                <p className="text-lg font-extrabold">${r.price}</p>
               </div>
             </Link>
           ))}
