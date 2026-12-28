@@ -1,29 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogIn, UserPlus, LogOut, User, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ProfileMenu from "./ProfileMenu";
 import NotificationMenu from "./NotificationMenu";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Find trips", href: "/trips" },
   { label: "My bookings", href: "/my-bookings" },
-   { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // TEMPORARY: replace with real auth later (AuthContext + Spring Boot login).
-  // Set `user` to null to see the Sign in / Create account buttons.
-  const user = { name: "Mony", email: "mony@example.com" };
-  const handleLogout = () => console.log("logout");
+  const handleLogout = () => {
+    logout();
+    router.push("/login");
+  };
 
   // Detect scroll
   useEffect(() => {
@@ -80,7 +82,7 @@ export default function Navbar() {
 
           {/* Right: notifications + profile, or auth buttons */}
           <div className="hidden items-center justify-end gap-2 md:flex">
-            {user ? (
+            {loading ? null : user ? (
               <>
                 <NotificationMenu />
                 <ProfileMenu user={user} onLogout={handleLogout} />
