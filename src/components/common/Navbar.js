@@ -12,7 +12,10 @@ import { useAuth } from "@/contexts/AuthContext";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Find trips", href: "/trips" },
+  { label: "Travel Guide", href: "/travel-guide" },
   { label: "My bookings", href: "/my-bookings" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
