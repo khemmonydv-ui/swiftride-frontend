@@ -22,14 +22,8 @@ export default function AuthLayout({ children }) {
 
         {/* Dark gradient overlay */}
         <div className="absolute inset-0 bg-linear-to-b from-brand-navy/85 via-brand-navy/45 to-brand-navy/90" />
-
-        {/* Logo */}
-        <div className="relative z-10 mt-10">
-          <Logo dark />
-        </div>
-
         {/* Hero content */}
-        <div className="relative z-10 mb-20">
+        <div className="relative z-10 mt-12 mb-20">
           <span className="mb-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-brand-accent backdrop-blur">
             <TicketCheck size={28} />
           </span>
