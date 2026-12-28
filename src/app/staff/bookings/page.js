@@ -4,12 +4,42 @@ import { useState } from "react";
 import BookingTable from "../../../components/staff/BookingTable"
 import BookingModal from "../../../components/staff/AddBookingModal"
 
-// const API = "http://localhost:8000/api/bookings";
+
+const API = "http://localhost:8000/api/bookings";
 
 const data = [
-  { id: "#SR-84920", route: "SFO → LAX", passenger: "Olivia Martin", time: "7:30 AM", status: "Confirmed" },
-  { id: "#SR-84919", route: "SFO → LAX", passenger: "Noah Williams", time: "10:00 AM", status: "Checked in" },
-  { id: "#SR-84918", route: "SFO → LAX", passenger: "Emma Davis", time: "11:15 AM", status: "Pending" },
+  {
+    id: "SR-270115-001", route: "Phnom Penh → Siem Reap", status: "Upcoming",
+    date: "Fri, 15 Jan 2027", time: "08:00", arrival: "14:00", duration: "6 h",
+    pickup: "SwiftRide Station, Phnom Penh", dropoff: "Siem Reap Bus Terminal",
+    bus: "SwiftRide Express (VIP Limousine)", seats: "A3, A4",
+    passenger: "Sokha Chan", phone: "+855 12 345 678", email: "sokha@example.com",
+    payment: "Credit / Debit Card", bookedOn: "Thu, 10 Dec 2026", total: "$20",
+  },
+  {
+    id: "SR-270115-002", route: "Phnom Penh → Sihanoukville", status: "Upcoming",
+    date: "Fri, 15 Jan 2027", time: "10:00", arrival: "13:00", duration: "3 h",
+    pickup: "SwiftRide Station, Phnom Penh", dropoff: "Sihanoukville Bus Terminal",
+    bus: "SwiftRide Express (VIP Limousine)", seats: "B1",
+    passenger: "Chan Dara", phone: "+855 10 000 002", email: "dara@example.com",
+    payment: "ABA Pay", bookedOn: "Sat, 12 Dec 2026", total: "$12",
+  },
+  {
+    id: "SR-270115-003", route: "Phnom Penh → Battambang", status: "Completed",
+    date: "Fri, 15 Jan 2027", time: "11:15", arrival: "16:15", duration: "5 h",
+    pickup: "SwiftRide Station, Phnom Penh", dropoff: "Battambang Bus Terminal",
+    bus: "SwiftRide Express (VIP Limousine)", seats: "C2, C3",
+    passenger: "Kim Sopheap", phone: "+855 10 000 003", email: "sopheap@example.com",
+    payment: "Cash", bookedOn: "Mon, 14 Dec 2026", total: "$18",
+  },
+  {
+    id: "SR-270115-004", route: "Phnom Penh → Kampot", status: "Cancelled",
+    date: "Fri, 15 Jan 2027", time: "13:15", arrival: "16:15", duration: "3 h",
+    pickup: "SwiftRide Station, Phnom Penh", dropoff: "Kampot Bus Terminal",
+    bus: "SwiftRide Express (VIP Limousine)", seats: "D4",
+    passenger: "Heng Visal", phone: "+855 10 000 004", email: "visal@example.com",
+    payment: "Credit / Debit Card", bookedOn: "Tue, 15 Dec 2026", total: "$8",
+  },
 ];
 
 export default function BookingsPage() {
@@ -23,7 +53,7 @@ export default function BookingsPage() {
 
   // send the change to Laravel
   function api(method, id, body) {
-    fetch(`${API}/${id.replace("#", "")}`, {
+    fetch(`${API}/${id}`, {
       method,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: body && JSON.stringify(body),

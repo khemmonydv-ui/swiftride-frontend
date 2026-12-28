@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowRight, Eye, Pencil, Trash2 } from "lucide-react";
 
 const badge = {
+  Upcoming: "bg-blue-100 text-blue-600",
+  Completed: "bg-gray-100 text-gray-600",
+  Cancelled: "bg-red-100 text-red-600",
   Confirmed: "bg-emerald-100 text-emerald-700",
   "Checked in": "bg-emerald-100 text-emerald-700",
   Pending: "bg-amber-100 text-amber-700",
@@ -28,7 +31,7 @@ export default function BookingTable({ bookings, onView, onEdit, onDelete }) {
       )}
 
       <table className="w-full text-left">
-        <thead className="border-y border-border bg-surface text-xs uppercase tracking-wide text-text-secondary">
+        <thead className="border-y border-border bg-surface text-xs text-text-secondary">
           <tr>
             {columns.map((title) => (
               <th key={title} className="px-5 py-3">{title}</th>
@@ -59,13 +62,13 @@ export default function BookingTable({ bookings, onView, onEdit, onDelete }) {
               {actions && (
                 <td className="px-5 py-4">
                   <div className="flex gap-3">
-                    <button onClick={() => onView?.(b)} aria-label="View" className="hover:text-blue-600">
+                    <button onClick={() => onView?.(b)} aria-label="View"  className="transition-colors hover:text-blue-600">
                       <Eye className="h-4 w-4" />
                     </button>
-                    <button onClick={() => onEdit?.(b)} aria-label="Edit" className="hover:text-blue-600">
+                    <button onClick={() => onEdit?.(b)} aria-label="Edit"  className="transition-colors hover:text-blue-600">
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button onClick={() => onDelete?.(b)} aria-label="Delete" className="hover:text-red-600">
+                    <button onClick={() => onDelete?.(b)} aria-label="Delete" className="transition-colors hover:text-red-600">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
