@@ -1,24 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, XCircle, Ticket } from "lucide-react";
+import { Ticket } from "lucide-react";
 
-const tickets = {
-  "SR-84920": { passenger: "Olivia Martin", route: "SFO → LAX", time: "7:30 AM" },
-  "SR-84919": { passenger: "Noah Williams", route: "SFO → LAX", time: "10:00 AM" },
-  "SR-84918": { passenger: "Emma Davis", route: "SFO → LAX", time: "11:15 AM" },
-  "SR-84917": { passenger: "Liam Wilson", route: "SFO → LAX", time: "1:15 PM" },
-};
+const tickets = [
+  { id: "SR-84920", passenger: "Sok Sreyneang", route: "Phnom Penh → Siem Reap", time: "7:30 AM" },
+  { id: "SR-84919", passenger: "Chan Dara", route: "Phnom Penh → Sihanoukville", time: "10:00 AM" },
+  { id: "SR-84918", passenger: "Kim Sopheap", route: "Phnom Penh → Battambang", time: "11:15 AM" },
+  { id: "SR-84917", passenger: "Heng Visal", route: "Phnom Penh → Kampot", time: "1:15 PM" },
+];
 
 export default function TicketsPage() {
   const [code, setCode] = useState("");
-  const [result, setResult] = useState(null);
+  const [verified, setVerified] = useState([]);
+  const [error, setError] = useState("");
 
   function verify(e) {
     e.preventDefault();
-    const key = code.trim().toUpperCase().replace("#", "");
-    const ticket = tickets[key];
-    setResult(ticket ? { valid: true, ...ticket } : { valid: false });
+    const id = code.trim().toUpperCase().replace("#", "");
+
+    if (!tickets.some((t) => t.id === id)) {
+      setError(`Ticket ${id} not found`);
+      return;
+    }
+
+    setVerified([...verified, id]);
+    setError("");
+    setCode("");
   }
 
   return (
@@ -28,10 +36,7 @@ export default function TicketsPage() {
         <p className="text-text-secondary">Enter a ticket ID to check it</p>
       </div>
 
-      <form
-        onSubmit={verify}
-        className="flex max-w-xl gap-3 rounded-2xl border border-border bg-white p-6 shadow-sm"
-      >
+      <form onSubmit={verify} className="flex max-w-xl gap-3">
         <div className="relative flex-1">
           <Ticket className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-secondary" />
           <input
@@ -39,38 +44,49 @@ export default function TicketsPage() {
             onChange={(e) => setCode(e.target.value)}
             placeholder="SR-84920"
             required
-            className="w-full rounded-xl border border-border py-3 pl-12 pr-4 outline-none focus:border-brand-primary"
+            className="w-full rounded-xl border border-border bg-white py-3 pl-12 pr-4 outline-none focus:border-brand-primary"
           />
         </div>
-        <button
-          type="submit"
-          className="rounded-xl bg-brand-primary px-6 py-3 font-semibold text-white hover:opacity-90"
-        >
+        <button type="submit" className="rounded-xl bg-brand-primary px-6 py-3 font-semibold text-white hover:opacity-90">
           Verify
         </button>
       </form>
 
-      {result && result.valid && (
-        <div className="max-w-xl rounded-2xl border border-green-200 bg-green-50 p-6">
-          <div className="flex items-center gap-3 text-success">
-            <CheckCircle2 className="h-6 w-6" />
-            <p className="font-bold">Valid ticket</p>
-          </div>
-          <p className="mt-3 font-semibold text-brand-navy">{result.passenger}</p>
-          <p className="text-text-secondary">
-            {result.route} · {result.time}
-          </p>
-        </div>
-      )}
+      {error && <p className="font-semibold text-red-600">{error}</p>}
 
-      {result && !result.valid && (
-        <div className="max-w-xl rounded-2xl border border-red-200 bg-red-50 p-6">
-          <div className="flex items-center gap-3 text-danger">
-            <XCircle className="h-6 w-6" />
-            <p className="font-bold">Ticket not found</p>
-          </div>
-        </div>
-      )}
+      <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b border-border bg-surface text-text-secondary">
+            <tr>
+              {["Ticket", "Passenger", "Route", "Time", "Status"].map((title) => (
+                <th key={title} className="px-5 py-3">{title}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {tickets.map((t) => {
+              const ok = verified.includes(t.id);
+              return (
+                <tr key={t.id} className="border-b border-border last:border-0">
+                  <td className="px-5 py-4 font-bold text-brand-navy">#{t.id}</td>
+                  <td className="px-5 py-4">{t.passenger}</td>
+                  <td className="px-5 py-4 text-text-secondary">{t.route}</td>
+                  <td className="px-5 py-4 text-text-secondary">{t.time}</td>
+                  <td className="px-5 py-4">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        ok ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
+                      }`}
+                    >
+                      {ok ? "Verified" : "Not verified"}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

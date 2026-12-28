@@ -1,102 +1,76 @@
-import { Eye, Pencil, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Eye, Pencil, Trash2 } from "lucide-react";
 
-const statusStyle = {
-  Confirmed: "bg-green-100 text-success",
-  "Checked in": "bg-green-100 text-success",
-  Pending: "bg-amber-100 text-warning",
+const badge = {
+  Confirmed: "bg-emerald-100 text-emerald-700",
+  "Checked in": "bg-emerald-100 text-emerald-700",
+  Pending: "bg-amber-100 text-amber-700",
 };
 
-export default function BookingTable({
-  bookings = [],
-  onRowClick,
-  onView,
-  onEdit,
-  onDelete,
-}) {
-  const handle = (fn, b) => (e) => {
-    e.stopPropagation();
-    fn?.(b);
-  };
+export default function BookingTable({ bookings, onView, onEdit, onDelete }) {
+  // Overview passes no actions, Bookings page does
+  const actions = Boolean(onView || onEdit || onDelete);
+  const columns = ["Trip", "Passenger", "Time", "Status"];
+  if (actions) columns.push("Actions");
 
   return (
-    <div className="rounded-2xl border border-border bg-white shadow-sm">
-      <div className="flex items-start justify-between p-6">
-        <div>
-          <h2 className="font-heading text-xl font-bold">Today’s departures</h2>
-          <p className="text-sm text-text-secondary">Live operational overview</p>
+    <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
+      {!actions && (
+        <div className="flex items-center justify-between p-5">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-brand-navy">Today’s departures</h2>
+            <p className="text-xs text-text-secondary">Live operational overview</p>
+          </div>
+          <Link href="/staff/bookings" className="flex items-center gap-2 text-sm font-bold text-brand-primary">
+            View all <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-      </div>
+      )}
 
       <table className="w-full text-left">
-        <thead className="border-y border-border text-xs tracking-wider text-text-secondary">
+        <thead className="border-y border-border bg-surface text-xs uppercase tracking-wide text-text-secondary">
           <tr>
-            <th className="px-6 py-3">TRIP</th>
-            <th className="px-6 py-3">PASSENGER</th>
-            <th className="px-6 py-3">TIME</th>
-            <th className="px-6 py-3">STATUS</th>
-            <th className="px-6 py-3 text-right">ACTIONS</th>
+            {columns.map((title) => (
+              <th key={title} className="px-5 py-3">{title}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
           {bookings.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-6 py-8 text-center text-text-secondary">
+              <td colSpan={columns.length} className="p-6 text-center text-text-secondary">
                 No bookings found
               </td>
             </tr>
           )}
           {bookings.map((b) => (
-            <tr
-              key={b.id}
-              onClick={onRowClick ? () => onRowClick(b) : undefined}
-              className={`border-b border-border last:border-0 ${
-                onRowClick ? "cursor-pointer hover:bg-surface" : ""
-              }`}
-            >
-              <td className="px-6 py-4">
-                <p className="font-bold text-brand-navy">{b.id}</p>
-                <p className="text-sm text-text-secondary">{b.route}</p>
+            <tr key={b.id} className="border-b border-border last:border-0">
+              <td className="px-5 py-4">
+                <p className="text-sm font-bold text-brand-navy">{b.id}</p>
+                <p className="text-xs text-text-secondary">{b.route}</p>
               </td>
-              <td className="px-6 py-4 text-text-secondary">{b.passenger}</td>
-              <td className="px-6 py-4 text-text-secondary">{b.time}</td>
-              <td className="px-6 py-4">
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${statusStyle[b.status]}`}
-                >
+              <td className="px-5 py-4 text-sm text-text-secondary">{b.passenger}</td>
+              <td className="px-5 py-4 text-sm text-text-secondary">{b.time}</td>
+              <td className="px-5 py-4">
+                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${badge[b.status]}`}>
                   {b.status}
                 </span>
               </td>
-              <td className="px-6 py-4">
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    title="View"
-                    aria-label="View booking"
-                    onClick={handle(onView, b)}
-                    className="rounded-md p-1.5 text-text-secondary transition hover:bg-surface hover:text-brand-primary"
-                  >
-                    <Eye className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    title="Edit"
-                    aria-label="Edit booking"
-                    onClick={handle(onEdit, b)}
-                    className="rounded-md p-1.5 text-text-secondary transition hover:bg-surface hover:text-brand-primary"
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    title="Delete"
-                    aria-label="Delete booking"
-                    onClick={handle(onDelete, b)}
-                    className="rounded-md p-1.5 text-text-secondary transition hover:bg-red-50 hover:text-red-600"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </div>
-              </td>
+              {actions && (
+                <td className="px-5 py-4">
+                  <div className="flex gap-3">
+                    <button onClick={() => onView?.(b)} aria-label="View" className="hover:text-blue-600">
+                      <Eye className="h-4 w-4" />
+                    </button>
+                    <button onClick={() => onEdit?.(b)} aria-label="Edit" className="hover:text-blue-600">
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                    <button onClick={() => onDelete?.(b)} aria-label="Delete" className="hover:text-red-600">
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
