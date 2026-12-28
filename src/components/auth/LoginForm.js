@@ -1,170 +1,87 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
-import InputField from "./InputField";
-import { useAuth } from "@/contexts/AuthContext";
-import { ROLES, ROLE_HOME, ROLE_LABELS } from "@/constants/roles";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
-const TABS = [ROLES.CUSTOMER, ROLES.STAFF, ROLES.ADMIN];
-
-const SUBTITLES = {
-  CUSTOMER: "Sign in to manage your journeys.",
-  STAFF: "Staff portal. Sign in to manage trips and bookings.",
-  ADMIN: "Admin portal. Sign in to manage buses, routes and users.",
-};
-
-export default function LoginForm() {
+export default function LoginForm({ role, title, subtitle, showRegister = false }) {
   const router = useRouter();
-  const { user, loading, login } = useAuth();
-
-  const [tab, setTab] = useState(ROLES.CUSTOMER);
-  const [form, setForm] = useState({ email: "", password: "" });
-  const [remember, setRemember] = useState(true);
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-
-  // Already logged in → go to your own home page
-  useEffect(() => {
-    if (!loading && user) router.replace(ROLE_HOME[user.role] ?? "/");
-  }, [user, loading, router]);
-
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-
-  const changeTab = (role) => {
-    setTab(role);
-    setError("");
-  };
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setError("");
+    setError('');
+    setLoading(true);
 
-    if (!form.email || !form.password) {
-      setError("Please enter your email and password.");
-      return;
-    }
+    const form = new FormData(e.currentTarget);
 
-    setSubmitting(true);
     try {
-      // expectedRole = the tab. The server's role must match it.
-      const loggedUser = await login(form, { expectedRole: tab, remember });
-      router.replace(ROLE_HOME[loggedUser.role] ?? "/");
-    } catch (err) {
-      setError(err.message);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: form.get('email'),
+          password: form.get('password'),
+          role, // tells the server which door was used
+        }),
+      });
+
+      if (!res.ok) {
+        setError('Invalid email or password.'); // same message for every failure
+        return;
+      }
+
+      const data = await res.json();
+      // go where the SERVER says, not where the page says
+      const next = { CUSTOMER: '/', STAFF: '/staff', ADMIN: '/admin' }[data.role] ?? '/';
+      router.push(next);
+    } catch {
+      setError('Cannot reach the server. Try again.');
     } finally {
-      setSubmitting(false);
+      setLoading(false);
     }
   }
 
   return (
-    <>
-      <h1 className="text-[32px] font-extrabold">Welcome back</h1>
-      <p className="mt-1 text-sm text-text-secondary">{SUBTITLES[tab]}</p>
+    <div className="w-full max-w-md">
+      <h1 className="text-4xl font-extrabold text-[#173B3A]">{title}</h1>
+      <p className="mt-2 text-gray-500">{subtitle}</p>
 
-      {/* Tabs */}
-      <div role="tablist" className="mt-6 grid grid-cols-3 rounded-xl bg-surface p-1">
-        {TABS.map((role) => (
-          <button
-            key={role}
-            type="button"
-            role="tab"
-            aria-selected={tab === role}
-            onClick={() => changeTab(role)}
-            className={`rounded-lg py-2.5 text-sm font-semibold transition ${
-              tab === role
-                ? "bg-white text-brand-primary shadow-sm"
-                : "text-text-secondary hover:text-brand-navy"
-            }`}
-          >
-            {ROLE_LABELS[role]}
-          </button>
-        ))}
-      </div>
-
-      {process.env.NEXT_PUBLIC_USE_MOCK === "true" && (
-        <div className="mt-5 rounded-lg bg-surface p-3 text-xs text-text-secondary">
-          <p className="font-semibold text-brand-navy">Demo accounts (password 123456)</p>
-          <p>customer@swiftride.com · staff@swiftride.com · admin@swiftride.com</p>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <div>
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+          <input id="email" name="email" type="email" required
+            className="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-[#138780]" />
         </div>
-      )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        <InputField
-          label="Email address"
-          type="email"
-          name="email"
-          placeholder="you@example.com"
-          autoComplete="email"
-          value={form.email}
-          onChange={handleChange}
-        />
-        <InputField
-          label="Password"
-          type="password"
-          name="password"
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          value={form.password}
-          onChange={handleChange}
-        />
+        <div>
+          <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
+          <input id="password" name="password" type="password" required
+            className="mt-1 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-[#138780]" />
+        </div>
 
         <div className="flex items-center justify-between text-sm">
-          <label className="flex cursor-pointer items-center gap-2 text-text-secondary">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-              className="h-4 w-4 accent-[var(--brand-primary)]"
-            />
-            Remember me
+          <label className="flex items-center gap-2 text-gray-600">
+            <input type="checkbox" name="remember" /> Remember me
           </label>
-          {/* Page not built yet: gives a 404 until you add /forgot-password */}
-          <Link href="/forgot-password" className="font-semibold text-brand-primary hover:underline">
-            Forgot password?
-          </Link>
+          <Link href="/forgot-password" className="text-[#138780] font-medium">Forgot password?</Link>
         </div>
 
-        {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-danger">
-            {error}
-          </p>
-        )}
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-primary text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {submitting ? (
-            <>
-              <Loader2 size={18} className="animate-spin" />
-              Signing in...
-            </>
-          ) : (
-            <>
-              Sign in
-              <ArrowRight size={18} />
-            </>
-          )}
+        <button type="submit" disabled={loading}
+          className="w-full rounded-xl bg-[#138780] py-3 font-semibold text-white disabled:opacity-60">
+          {loading ? 'Signing in...' : 'Sign in'}
         </button>
       </form>
 
-      {/* Only customers can create an account */}
-      {tab === ROLES.CUSTOMER ? (
-        <p className="mt-6 text-center text-sm text-text-secondary">
-          New to SwiftRide?{" "}
-          <Link href="/register" className="font-semibold text-brand-primary hover:underline">
-            Create an account
-          </Link>
-        </p>
-      ) : (
-        <p className="mt-6 text-center text-sm text-text-secondary">
-          {ROLE_LABELS[tab]} accounts are created by an administrator.
+      {showRegister && (
+        <p className="mt-6 text-sm text-gray-500">
+          New here? <Link href="/register" className="font-medium text-[#138780]">Create account</Link>
         </p>
       )}
-    </>
+  
+    </div>
   );
 }
