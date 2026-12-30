@@ -76,11 +76,12 @@ export default function LoginForm({ role, title, subtitle, showRegister = false 
         </button>
       </form>
 
-      {showRegister && (
-        <p className="mt-6 text-sm text-gray-500">
-          New here? <Link href="/register" className="font-medium text-[#138780]">Create account</Link>
-        </p>
-      )}
+        <p className="mt-6 text-center text-sm text-text-secondary">
+          Create an new account?{" "}
+        <Link href="/register" className="font-semibold text-brand-primary hover:underline">
+          Register
+        </Link>
+      </p>
   
     </div>
   );
