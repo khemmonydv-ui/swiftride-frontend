@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, FileText, Ticket, Clock, Bus, Settings } from "lucide-react";
 import BookingTable from "../../components/staff/BookingTable";
+import BookingModal from "../../components/staff/AddBookingModal";
 
 const startBookings = [
   { id: "#SR-84920", route: "SFO → LAX", passenger: "Olivia Martin", time: "7:30 AM", status: "Confirmed" },
@@ -11,11 +12,15 @@ const startBookings = [
   { id: "#SR-84917", route: "SFO → LAX", passenger: "Liam Wilson", time: "1:15 PM", status: "Confirmed" },
 ];
 
+const emptyBooking = {
+  route: "", date: "", time: "", arrival: "", duration: "", bus: "", seats: "",
+  passenger: "", phone: "", email: "", payment: "", total: "", status: "Pending",
+};
+
 const days = ["M", "T", "W", "T", "F", "S", "S"];
 const heights = [50, 70, 60, 85, 95, 40, 30];
 
 const card = "rounded-2xl border border-border bg-white p-6 shadow-sm";
-const input = "mt-1 w-full rounded-lg border border-border px-3 py-2";
 const button = "rounded-xl bg-brand-primary px-5 py-2 font-semibold text-white";
 
 export default function StaffDashboardPage() {
@@ -33,17 +38,13 @@ export default function StaffDashboardPage() {
     ["Departures", 18, "6 remaining", Bus],
   ];
 
-  function addBooking(e) {
-    e.preventDefault();
-    const form = Object.fromEntries(new FormData(e.target));
+  function addBooking(form) {
     const [hour, minute] = form.time.split(":");
 
     const booking = {
+      ...form,
       id: `#SR-${84921 + newBookings.length}`,
-      passenger: form.passenger,
-      route: `${form.from} → ${form.to}`.toUpperCase(),
       time: `${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"}`,
-      status: form.status,
     };
 
     setBookings([booking, ...bookings]);
@@ -110,29 +111,16 @@ export default function StaffDashboardPage() {
         </div>
       </div>
 
-      {/* Popup form */}
+      {/* Same popup form as the Bookings page */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={addBooking} className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6">
-            <h2 className="font-heading text-xl font-bold">Add booking</h2>
-            <label className="block">Passenger name<input name="passenger" required className={input} /></label>
-            <label className="block">From<input name="from" required maxLength={3} className={input} /></label>
-            <label className="block">To<input name="to" required maxLength={3} className={input} /></label>
-            <label className="block">Time<input name="time" type="time" required className={input} /></label>
-            <label className="block">
-              Status
-              <select name="status" className={input}>
-                <option>Pending</option>
-                <option>Confirmed</option>
-                <option>Checked in</option>
-              </select>
-            </label>
-            <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setOpen(false)}>Cancel</button>
-              <button className={button}>Save booking</button>
-            </div>
-          </form>
-        </div>
+        <BookingModal
+          booking={emptyBooking}
+          edit
+          isNew
+          statuses={["Pending", "Confirmed", "Checked in"]}
+          onClose={() => setOpen(false)}
+          onSave={addBooking}
+        />
       )}
     </div>
   );

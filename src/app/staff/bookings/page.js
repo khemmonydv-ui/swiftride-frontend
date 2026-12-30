@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import BookingTable from "../../../components/staff/BookingTable"
-import BookingModal from "../../../components/staff/AddBookingModal"
-
+import { Plus } from "lucide-react";
+import BookingTable from "../../../components/staff/BookingTable";
+import BookingModal from "../../../components/staff/AddBookingModal";
 
 const API = "http://localhost:8000/api/bookings";
 
@@ -42,10 +42,18 @@ const data = [
   },
 ];
 
+const emptyBooking = {
+  route: "", date: "", time: "", arrival: "", duration: "", bus: "", seats: "",
+  passenger: "", phone: "", email: "", payment: "", total: "", status: "Upcoming",
+};
+
+const formatDate = (date) =>
+  date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
 export default function BookingsPage() {
   const [bookings, setBookings] = useState(data);
   const [search, setSearch] = useState("");
-  const [modal, setModal] = useState(null); // { booking, edit }
+  const [modal, setModal] = useState(null); // { booking, edit, isNew }
 
   const filtered = bookings.filter((b) =>
     `${b.id} ${b.passenger}`.toLowerCase().includes(search.toLowerCase())
@@ -53,11 +61,31 @@ export default function BookingsPage() {
 
   // send the change to Laravel
   function api(method, id, body) {
-    fetch(`${API}/${id}`, {
+    fetch(id ? `${API}/${id}` : API, {
       method,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: body && JSON.stringify(body),
     }).catch(() => console.log("API not ready"));
+  }
+
+  // SR-YYMMDD-005: the last number keeps counting up (001, 002, 003...)
+  function nextId(date) {
+    const day = date.slice(2).replaceAll("-", ""); // "2027-01-15" -> "270115"
+    const numbers = bookings.map((booking) => Number(booking.id.split("-")[2] || 0));
+    const next = String(Math.max(0, ...numbers) + 1).padStart(3, "0");
+    return `SR-${day}-${next}`;
+  }
+
+  function add(form) {
+    const booking = {
+      ...form,
+      id: nextId(form.date),
+      date: formatDate(new Date(`${form.date}T00:00`)),
+      bookedOn: formatDate(new Date()),
+    };
+    setBookings([...bookings, booking]); // add under the others
+    setModal(null);
+    api("POST", null, booking);
   }
 
   function update(booking) {
@@ -76,12 +104,21 @@ export default function BookingsPage() {
     <div className="space-y-6">
       <h2 className="font-heading text-3xl font-bold">Bookings</h2>
 
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search passenger or ID"
-        className="w-full max-w-sm rounded-xl border border-border px-4 py-3"
-      />
+      <div className="flex items-center justify-between gap-4">
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search passenger or ID"
+          className="w-full max-w-sm rounded-xl border border-border px-4 py-3"
+        />
+        <button
+          type="button"
+          onClick={() => setModal({ booking: emptyBooking, edit: true, isNew: true })}
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-primary px-5 py-3 font-semibold text-white"
+        >
+          <Plus size={18} /> Add booking
+        </button>
+      </div>
 
       <BookingTable
         bookings={filtered}
@@ -91,7 +128,7 @@ export default function BookingsPage() {
       />
 
       {modal && (
-        <BookingModal {...modal} onClose={() => setModal(null)} onSave={update} />
+        <BookingModal {...modal} onClose={() => setModal(null)} onSave={modal.isNew ? add : update} />
       )}
     </div>
   );
