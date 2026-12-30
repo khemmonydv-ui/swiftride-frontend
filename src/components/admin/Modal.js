@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { CloseIcon } from "./Icons";
 
 // How wide the window is:  sm = small, md = medium (forms), lg = big (View)
 const sizes = { sm: "max-w-md", md: "max-w-2xl", lg: "max-w-3xl" };
@@ -34,9 +35,10 @@ export default function Modal({ title, onClose, size = "lg", children }) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-[var(--radius-button)] border border-border px-3 py-1.5 text-sm font-bold text-text-secondary hover:bg-surface"
+            title="Close"
+            className="flex size-9 items-center justify-center rounded-[var(--radius-button)] text-text-secondary hover:bg-surface hover:text-brand-navy"
           >
-            Close
+            <CloseIcon className="size-5" />
           </button>
         </div>
 

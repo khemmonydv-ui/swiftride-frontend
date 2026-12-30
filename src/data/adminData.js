@@ -7,9 +7,14 @@
 // ============================================================
 
 // Cities used in the Routes form
+// All 25 provinces of Cambodia (used in the Routes form), A to Z.
+// "Sihanoukville" is the name travellers use for Preah Sihanouk province.
 export const cambodiaCities = [
-  "Phnom Penh", "Siem Reap", "Sihanoukville", "Battambang", "Kampot", "Kep",
-  "Kampong Cham", "Kratie", "Poipet", "Koh Kong", "Pursat", "Takeo",
+  "Banteay Meanchey", "Battambang", "Kampong Cham", "Kampong Chhnang", "Kampong Speu",
+  "Kampong Thom", "Kampot", "Kandal", "Kep", "Koh Kong",
+  "Mondulkiri", "Oddar Meanchey", "Pailin", "Phnom Penh",
+  "Preah Vihear", "Prey Veng", "Pursat", "Ratanakiri", "Siem Reap",
+  "Sihanoukville", "Stung Treng", "Svay Rieng", "Takeo", "Tboung Khmum",
 ];
 
 // ---------- table: buses ----------
